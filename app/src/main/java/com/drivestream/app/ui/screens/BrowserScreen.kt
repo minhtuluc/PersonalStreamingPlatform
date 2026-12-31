@@ -456,9 +456,13 @@ private fun BrowserFileColumn(
     onLoadMore: () -> Unit
 ) {
     val listState = rememberLazyListState()
+    var lastSortOption by remember { mutableStateOf(uiState.sortOption) }
 
     LaunchedEffect(uiState.sortOption) {
-        listState.scrollToItem(0)
+        if (uiState.sortOption != lastSortOption) {
+            lastSortOption = uiState.sortOption
+            listState.scrollToItem(0)
+        }
     }
 
     val shouldLoadMore by remember {
@@ -521,9 +525,13 @@ private fun BrowserFileGrid(
     onLoadMore: () -> Unit
 ) {
     val gridState = rememberLazyGridState()
+    var lastSortOption by remember { mutableStateOf(uiState.sortOption) }
 
     LaunchedEffect(uiState.sortOption) {
-        gridState.scrollToItem(0)
+        if (uiState.sortOption != lastSortOption) {
+            lastSortOption = uiState.sortOption
+            gridState.scrollToItem(0)
+        }
     }
 
     val shouldLoadMore by remember {
